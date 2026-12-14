@@ -45,9 +45,14 @@ const LAYERS: Record<
 };
 
 const REGIONS = ['US', 'EU', 'KSA', 'IN'];
-const STREAK_BARS = [42, 65, 58, 80, 74, 92, 85, 100, 88, 95, 90, 100];
 
-export function ArchitectureBento() {
+interface ArchitectureBentoProps {
+  theme: 'dark' | 'light';
+  streakLabel: string;
+  streakLive: boolean;
+}
+
+export function ArchitectureBento({ theme, streakLabel, streakLive }: ArchitectureBentoProps) {
   const [activeLayer, setActiveLayer] = useState<LayerId>('ai');
   const current = LAYERS[activeLayer];
 
@@ -146,21 +151,27 @@ export function ArchitectureBento() {
               <div className="flex items-center justify-between">
                 <span className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-amber-500">
                   <Flame className="h-4 w-4" />
-                  <span>Daily Consistency</span>
+                  <span>Live GitHub &amp; Daily Streak</span>
                 </span>
-                <span className="font-mono text-xs font-bold text-slate-800 dark:text-slate-200">1,388+ Days</span>
+                <span className="inline-flex items-center gap-1.5 font-mono text-xs font-bold text-slate-800 dark:text-slate-200">
+                  {streakLive && <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" />}
+                  <span>{streakLabel}</span>
+                </span>
               </div>
-              <div className="mt-3 flex h-10 items-end gap-1.5">
-                {STREAK_BARS.map((height, i) => (
-                  <div
-                    key={i}
-                    style={{ height: `${height}%` }}
-                    className="flex-1 rounded-t-sm bg-gradient-to-t from-sky-500/70 to-emerald-400/90 transition-all hover:brightness-110"
-                  />
-                ))}
+              <div
+                className={`mt-3 overflow-hidden rounded-xl border border-slate-200/70 p-1.5 dark:border-slate-800 ${
+                  theme === 'dark' ? 'bg-[#1a1b27]' : 'bg-white'
+                }`}
+              >
+                <img
+                  src={`https://github-readme-streak-stats.herokuapp.com/?user=rohan-cce&theme=${theme === 'dark' ? 'tokyonight' : 'default'}&hide_border=true`}
+                  alt="Rohan's live GitHub contribution streak stats"
+                  loading="lazy"
+                  className="h-auto w-full rounded-lg"
+                />
               </div>
               <p className="mt-2.5 text-xs text-slate-600 dark:text-slate-400">
-                Publicly logged daily engineering &amp; problem-solving streak in <code className="font-mono text-sky-500">productivity-hub</code>.
+                Real-time GitHub streak + live-parsed <code className="font-mono text-sky-500">productivity-hub</code> log.
               </p>
             </div>
           </div>

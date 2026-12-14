@@ -11,8 +11,10 @@ import { Navbar } from './components/Navbar';
 import { ProjectsSection } from './components/ProjectsSection';
 import { SkillsSection } from './components/SkillsSection';
 import { PROFILE } from './data/portfolio';
+import { useLiveStreak } from './hooks/useLiveStreak';
 
 export function App() {
+  const { formattedDays, formattedLower, isLive } = useLiveStreak();
   const [theme, setTheme] = useState<'dark' | 'light'>(() => {
     const saved = localStorage.getItem('theme');
     return saved === 'light' ? 'light' : 'dark';
@@ -61,8 +63,14 @@ export function App() {
           copied={copied}
           onCopyEmail={handleCopyEmail}
           onOpenCommandPalette={() => setCmdOpen(true)}
+          streakText={formattedLower}
+          streakLive={isLive}
         />
-        <ArchitectureBento />
+        <ArchitectureBento
+          theme={theme}
+          streakLabel={formattedDays}
+          streakLive={isLive}
+        />
         <ExperienceSection />
         <SkillsSection />
         <ProjectsSection />

@@ -6,6 +6,8 @@ interface HeroProps {
   copied: boolean;
   onCopyEmail: () => void;
   onOpenCommandPalette: () => void;
+  streakText: string;
+  streakLive: boolean;
 }
 
 type RoleLens = 'all' | 'fullstack' | 'devops' | 'ai';
@@ -33,7 +35,7 @@ const ROLE_LENSES: Record<RoleLens, { label: string; highlight: string; focusLin
   },
 };
 
-export function Hero({ copied, onCopyEmail, onOpenCommandPalette }: HeroProps) {
+export function Hero({ copied, onCopyEmail, onOpenCommandPalette, streakText, streakLive }: HeroProps) {
   const [lens, setLens] = useState<RoleLens>('all');
   const activeLens = ROLE_LENSES[lens];
 
@@ -185,8 +187,10 @@ export function Hero({ copied, onCopyEmail, onOpenCommandPalette }: HeroProps) {
               </div>
               <div>
                 <span className="text-sky-500 dark:text-sky-400">streak:</span>{' '}
-                <span className="text-emerald-600 dark:text-emerald-400">1,388+ days</span>{' '}
-                <span className="text-slate-400"># productivity-hub</span>
+                <span className="text-emerald-600 dark:text-emerald-400">{streakText}</span>{' '}
+                <span className="text-slate-400">
+                  # productivity-hub {streakLive ? '(live)' : ''}
+                </span>
               </div>
               <div>
                 <span className="text-sky-500 dark:text-sky-400">active_lens:</span>{' '}
@@ -197,19 +201,24 @@ export function Hero({ copied, onCopyEmail, onOpenCommandPalette }: HeroProps) {
         </div>
 
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {METRICS.map((metric) => (
-            <div
-              key={metric.value}
-              className="glass-card rounded-2xl border border-slate-200/80 p-4 transition hover:-translate-y-0.5 hover:border-sky-400/60 dark:border-slate-800/90"
-            >
-              <div className="text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl dark:text-slate-50">
-                {metric.value}
+          {METRICS.map((metric) => {
+            const displayValue = metric.value.includes('1,388')
+              ? streakText.replace('days', 'Days')
+              : metric.value;
+            return (
+              <div
+                key={metric.value}
+                className="glass-card rounded-2xl border border-slate-200/80 p-4 transition hover:-translate-y-0.5 hover:border-sky-400/60 dark:border-slate-800/90"
+              >
+                <div className="text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl dark:text-slate-50">
+                  {displayValue}
+                </div>
+                <div className="mt-1 text-xs leading-snug text-slate-600 sm:text-sm dark:text-slate-400">
+                  {metric.label}
+                </div>
               </div>
-              <div className="mt-1 text-xs leading-snug text-slate-600 sm:text-sm dark:text-slate-400">
-                {metric.label}
-              </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </header>
