@@ -1,24 +1,20 @@
-## Personal Portfolio ##
-###### **Here is the link of [Live Demo](https://rohan-cce.github.io/)** ######
+# Rohan Jagadeeswaran — Portfolio (`rohan-cce.github.io`)
 
+Live site: **[https://rohan-cce.github.io/](https://rohan-cce.github.io/)**
 
-## Technology Stack Used
+Built with **React 18 + TypeScript + Vite + Tailwind CSS**, positioned for **Senior Fullstack Engineer · DevOps / SRE · AI Systems Engineer** roles and hackathons (**3.5+ years full-time + 1 year internship experience**).
 
-![HTML](https://img.shields.io/badge/frontend-html-orange.svg?logo=html5&style=flat-square) 
-![CSS](https://img.shields.io/badge/frontend-css-yellowgreen.svg?logo=css3&style=flat-square)
-
-
-### Still need help?
-
+## Local Development
+```bash
+npm install
+npm run dev
 ```
 
-  if (needHelp === true) {
-     var emailId = "rohanjcce@zohomail.in";
-     // email is the best way to reach out to me.
-     sendEmail(emailId);
-  }
+## Production Build & GitHub Pages Deployment
+- Workflow: `.github/workflows/deploy.yml` automatically builds (`npm run build`) and deploys `dist/` on every push to `main`.
+- **One-time GitHub setup:** In your repository **Settings → Pages → Build and deployment → Source**, select **GitHub Actions**.
 
-```
-
-***Glad to see you here! Show some love by [starring](https://github.com/rohan-cce/rohan-cce.github.io) this repo.***
-[![LinkedIn](https://img.shields.io/static/v1.svg?label=connect&message=@rohan-cce&color=grey&logo=linkedin&style=flat&logoColor=white&colorA=blue)](https://www.linkedin.com/in/rohan-j-ba489b19b/) [![Twitter](https://img.shields.io/static/v1.svg?label=connect&message=@rohan-cce&color=grey&logo=twitter&style=flat&logoColor=white&colorA=blue)](https://twitter.com/RohanJ54824388) [![Github](https://img.shields.io/static/v1.svg?label=connect&message=@rohan-cce&color=grey&logo=github&style=flat&logoColor=white&colorA=blue)](https://github.com/rohan-cce)
+## Contact
+- Email: `rohanjcce@gmail.com`
+- LinkedIn: [linkedin.com/in/rohan-j-ba489b19b](https://www.linkedin.com/in/rohan-j-ba489b19b/)
+- GitHub: [github.com/rohan-cce](https://github.com/rohan-cce)

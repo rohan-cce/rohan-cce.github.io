@@ -1,0 +1,84 @@
+import { useEffect, useState } from 'react';
+import { ArchiveSection } from './components/ArchiveSection';
+import { ArchitectureBento } from './components/ArchitectureBento';
+import { CommandPalette } from './components/CommandPalette';
+import { CredentialsSection } from './components/CredentialsSection';
+import { ExperienceSection } from './components/ExperienceSection';
+import { Footer } from './components/Footer';
+import { Hero } from './components/Hero';
+import { LinkedInPostsSection } from './components/LinkedInPostsSection';
+import { Navbar } from './components/Navbar';
+import { ProjectsSection } from './components/ProjectsSection';
+import { SkillsSection } from './components/SkillsSection';
+import { PROFILE } from './data/portfolio';
+
+export function App() {
+  const [theme, setTheme] = useState<'dark' | 'light'>(() => {
+    const saved = localStorage.getItem('theme');
+    return saved === 'light' ? 'light' : 'dark';
+  });
+  const [copied, setCopied] = useState(false);
+  const [cmdOpen, setCmdOpen] = useState(false);
+
+  useEffect(() => {
+    const root = document.documentElement;
+    root.classList.toggle('dark', theme === 'dark');
+    localStorage.setItem('theme', theme);
+  }, [theme]);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setCmdOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(PROFILE.email);
+    } catch {
+      // Ignore if clipboard API is restricted
+    }
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2400);
+  };
+
+  const toggleTheme = () => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+
+  return (
+    <div className="bg-dot-matrix min-h-screen">
+      <Navbar
+        theme={theme}
+        onToggleTheme={toggleTheme}
+        onOpenCommandPalette={() => setCmdOpen(true)}
+      />
+      <main>
+        <Hero
+          copied={copied}
+          onCopyEmail={handleCopyEmail}
+          onOpenCommandPalette={() => setCmdOpen(true)}
+        />
+        <ArchitectureBento />
+        <ExperienceSection />
+        <SkillsSection />
+        <ProjectsSection />
+        <CredentialsSection />
+        <LinkedInPostsSection />
+        <ArchiveSection />
+      </main>
+      <Footer />
+      <CommandPalette
+        open={cmdOpen}
+        onClose={() => setCmdOpen(false)}
+        onToggleTheme={toggleTheme}
+        onCopyEmail={handleCopyEmail}
+      />
+    </div>
+  );
+}
+
+export default App;
