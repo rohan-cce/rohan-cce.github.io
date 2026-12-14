@@ -51,12 +51,12 @@ export function Hero({ copied, onCopyEmail, onOpenCommandPalette, streakText, st
         className="animate-float-slow pointer-events-none absolute -right-24 top-16 h-80 w-80 rounded-full bg-indigo-500/15 blur-3xl"
       />
 
-      <div className="relative mx-auto max-w-6xl px-5">
-        <div className="grid items-center gap-10 lg:grid-cols-[1.35fr_0.95fr]">
-          <div>
-            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1 font-mono text-xs font-semibold text-emerald-600 dark:text-emerald-400">
-              <span className="h-2 w-2 rounded-full bg-emerald-500 shadow-[0_0_0_4px_rgba(16,185,129,0.2)]" />
-              <span>3.5+ Yrs Full-Time + 1 Yr Intern · Open to Roles &amp; Hackathons</span>
+      <div className="relative mx-auto max-w-6xl px-4 sm:px-5">
+        <div className="grid items-center gap-8 lg:grid-cols-[1.35fr_0.95fr] lg:gap-10">
+          <div className="min-w-0">
+            <div className="mb-5 inline-flex max-w-full items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 font-mono text-[11px] font-semibold text-emerald-600 sm:px-3.5 sm:text-xs dark:text-emerald-400">
+              <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-500 shadow-[0_0_0_4px_rgba(16,185,129,0.2)]" />
+              <span className="leading-snug">3.5+ Yrs Full-Time + 1 Yr Intern · Open to Roles &amp; Hackathons</span>
             </div>
 
             {/* Role Lens Switcher */}
@@ -152,20 +152,20 @@ export function Hero({ copied, onCopyEmail, onOpenCommandPalette, streakText, st
 
           <aside
             aria-label="Engineer profile YAML snapshot"
-            className="glass-card overflow-hidden rounded-3xl border border-slate-200/80 shadow-2xl dark:border-slate-800/90"
+            className="glass-card min-w-0 overflow-hidden rounded-3xl border border-slate-200/80 shadow-2xl dark:border-slate-800/90"
           >
             <div className="flex items-center justify-between border-b border-slate-200/80 bg-slate-100/70 px-4 py-3 dark:border-slate-800 dark:bg-slate-900/60">
-              <div className="flex items-center gap-1.5">
+              <div className="flex shrink-0 items-center gap-1.5">
                 <span className="h-2.5 w-2.5 rounded-full bg-rose-500" />
                 <span className="h-2.5 w-2.5 rounded-full bg-amber-400" />
                 <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" />
               </div>
-              <div className="flex items-center gap-1.5 font-mono text-xs text-slate-500">
-                <Terminal className="h-3.5 w-3.5" />
-                <span>rohan@bengaluru:~/profile.yaml</span>
+              <div className="flex min-w-0 items-center gap-1.5 truncate font-mono text-[11px] text-slate-500 sm:text-xs">
+                <Terminal className="h-3.5 w-3.5 shrink-0" />
+                <span className="truncate">rohan@bengaluru:~/profile.yaml</span>
               </div>
             </div>
-            <div className="space-y-2 p-5 font-mono text-xs leading-relaxed sm:text-[13px]">
+            <div className="space-y-2 overflow-x-auto p-4 font-mono text-xs leading-relaxed sm:p-5 sm:text-[13px]">
               <div>
                 <span className="text-sky-500 dark:text-sky-400">experience:</span> 3.5+ yrs full-time + 1 yr intern
               </div>

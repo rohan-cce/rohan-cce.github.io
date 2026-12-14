@@ -41,7 +41,7 @@ export function LinkedInPostsSection() {
           {visiblePosts.map((post, idx) => (
             <article
               key={post.urn}
-              className="glass-card flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 shadow-lg dark:border-slate-800/90"
+              className="glass-card flex min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200/80 shadow-lg dark:border-slate-800/90"
             >
               <div className="flex items-center justify-between border-b border-slate-200/70 px-4 py-2.5 dark:border-slate-800">
                 <span className="font-mono text-xs font-semibold text-slate-500 dark:text-slate-400">
@@ -58,16 +58,15 @@ export function LinkedInPostsSection() {
                 </a>
               </div>
 
-              <div className="bg-white">
+              <div className="overflow-hidden bg-white">
                 <iframe
                   src={post.embedUrl}
-                  height="520"
                   width="100%"
                   loading="lazy"
                   frameBorder="0"
                   allowFullScreen
                   title={`LinkedIn post ${post.urn}`}
-                  className="w-full"
+                  className="h-[440px] w-full sm:h-[520px]"
                 />
               </div>
             </article>

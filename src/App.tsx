@@ -52,7 +52,7 @@ export function App() {
   const toggleTheme = () => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
 
   return (
-    <div className="bg-dot-matrix min-h-screen">
+    <div className="bg-dot-matrix min-h-screen overflow-x-clip">
       <Navbar
         theme={theme}
         onToggleTheme={toggleTheme}

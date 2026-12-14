@@ -58,10 +58,10 @@ export function ArchitectureBento({ theme, streakLabel, streakLive }: Architectu
 
   return (
     <section className="py-6">
-      <div className="mx-auto max-w-6xl px-5">
+      <div className="mx-auto max-w-6xl px-4 sm:px-5">
         <div className="grid gap-5 lg:grid-cols-[1.55fr_1fr]">
           {/* Interactive 3-Layer Stack Explorer */}
-          <div className="glass-card rounded-3xl border border-slate-200/80 p-6 shadow-xl dark:border-slate-800/90">
+          <div className="glass-card min-w-0 rounded-3xl border border-slate-200/80 p-5 shadow-xl sm:p-6 dark:border-slate-800/90">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-sky-500 dark:text-sky-400">
                 <Layers className="h-4 w-4" />
@@ -121,9 +121,9 @@ export function ArchitectureBento({ theme, streakLabel, streakLive }: Architectu
             </div>
           </div>
 
-          {/* Right Bento Stack: Global Regions + 1,388-Day Streak */}
-          <div className="grid gap-5">
-            <div className="glass-card rounded-3xl border border-slate-200/80 p-5 shadow-xl dark:border-slate-800/90">
+          {/* Right Bento Stack: Global Regions + Live Streak */}
+          <div className="grid min-w-0 gap-5">
+            <div className="glass-card min-w-0 rounded-3xl border border-slate-200/80 p-5 shadow-xl dark:border-slate-800/90">
               <div className="flex items-center justify-between">
                 <span className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
                   <Globe2 className="h-4 w-4" />
@@ -147,7 +147,7 @@ export function ArchitectureBento({ theme, streakLabel, streakLive }: Architectu
               </p>
             </div>
 
-            <div className="glass-card rounded-3xl border border-slate-200/80 p-5 shadow-xl dark:border-slate-800/90">
+            <div className="glass-card min-w-0 rounded-3xl border border-slate-200/80 p-5 shadow-xl dark:border-slate-800/90">
               <div className="flex items-center justify-between">
                 <span className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-amber-500">
                   <Flame className="h-4 w-4" />
