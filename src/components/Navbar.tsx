@@ -1,11 +1,12 @@
 import { useState } from 'react';
-import { Command, Download, Menu, Moon, Sun, X } from 'lucide-react';
+import { Command, Download, Mail, Menu, Moon, Sun, X } from 'lucide-react';
 import { PROFILE } from '../data/portfolio';
 
 interface NavbarProps {
   theme: 'dark' | 'light';
   onToggleTheme: () => void;
   onOpenCommandPalette: () => void;
+  onOpenContact: () => void;
 }
 
 const NAV_ITEMS = [
@@ -17,7 +18,7 @@ const NAV_ITEMS = [
   { label: 'Posts', href: '#linkedin-posts' },
 ];
 
-export function Navbar({ theme, onToggleTheme, onOpenCommandPalette }: NavbarProps) {
+export function Navbar({ theme, onToggleTheme, onOpenCommandPalette, onOpenContact }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
@@ -52,6 +53,15 @@ export function Navbar({ theme, onToggleTheme, onOpenCommandPalette }: NavbarPro
           >
             <Command className="h-3.5 w-3.5" />
             <span>K</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={onOpenContact}
+            className="hidden items-center gap-1.5 rounded-lg border border-slate-200 bg-white/80 px-2.5 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-sky-400 sm:inline-flex dark:border-slate-800 dark:bg-slate-900/70 dark:text-slate-200"
+          >
+            <Mail className="h-3.5 w-3.5 text-sky-500" />
+            <span>Contact</span>
           </button>
 
           <a
@@ -99,17 +109,30 @@ export function Navbar({ theme, onToggleTheme, onOpenCommandPalette }: NavbarPro
               </li>
             ))}
           </ul>
-          <button
-            type="button"
-            onClick={() => {
-              setMobileOpen(false);
-              onOpenCommandPalette();
-            }}
-            className="mt-2 flex w-full items-center justify-center gap-2 rounded-lg border border-slate-200 px-3 py-2 font-mono text-xs font-semibold text-slate-600 dark:border-slate-800 dark:text-slate-300"
-          >
-            <Command className="h-3.5 w-3.5" />
-            <span>Quick Jump Menu</span>
-          </button>
+          <div className="mt-2 grid grid-cols-2 gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                setMobileOpen(false);
+                onOpenContact();
+              }}
+              className="flex items-center justify-center gap-1.5 rounded-lg border border-sky-400/50 bg-sky-500/10 px-3 py-2 text-xs font-semibold text-sky-600 dark:text-sky-300"
+            >
+              <Mail className="h-3.5 w-3.5" />
+              <span>Contact</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setMobileOpen(false);
+                onOpenCommandPalette();
+              }}
+              className="flex items-center justify-center gap-1.5 rounded-lg border border-slate-200 px-3 py-2 font-mono text-xs font-semibold text-slate-600 dark:border-slate-800 dark:text-slate-300"
+            >
+              <Command className="h-3.5 w-3.5" />
+              <span>Quick Jump</span>
+            </button>
+          </div>
         </div>
       )}
     </nav>

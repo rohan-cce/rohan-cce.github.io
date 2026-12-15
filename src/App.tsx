@@ -2,9 +2,11 @@ import { useEffect, useState } from 'react';
 import { ArchiveSection } from './components/ArchiveSection';
 import { ArchitectureBento } from './components/ArchitectureBento';
 import { CommandPalette } from './components/CommandPalette';
+import { ContactDrawer } from './components/ContactDrawer';
 import { CredentialsSection } from './components/CredentialsSection';
 import { ExperienceSection } from './components/ExperienceSection';
 import { Footer } from './components/Footer';
+import { GitHubFeedSection } from './components/GitHubFeedSection';
 import { Hero } from './components/Hero';
 import { LinkedInPostsSection } from './components/LinkedInPostsSection';
 import { Navbar } from './components/Navbar';
@@ -21,6 +23,7 @@ export function App() {
   });
   const [copied, setCopied] = useState(false);
   const [cmdOpen, setCmdOpen] = useState(false);
+  const [contactOpen, setContactOpen] = useState(false);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -57,12 +60,14 @@ export function App() {
         theme={theme}
         onToggleTheme={toggleTheme}
         onOpenCommandPalette={() => setCmdOpen(true)}
+        onOpenContact={() => setContactOpen(true)}
       />
       <main>
         <Hero
           copied={copied}
           onCopyEmail={handleCopyEmail}
           onOpenCommandPalette={() => setCmdOpen(true)}
+          onOpenContact={() => setContactOpen(true)}
           streakText={formattedLower}
           streakLive={isLive}
         />
@@ -74,6 +79,7 @@ export function App() {
         <ExperienceSection />
         <SkillsSection />
         <ProjectsSection />
+        <GitHubFeedSection />
         <CredentialsSection />
         <LinkedInPostsSection />
         <ArchiveSection />
@@ -84,7 +90,9 @@ export function App() {
         onClose={() => setCmdOpen(false)}
         onToggleTheme={toggleTheme}
         onCopyEmail={handleCopyEmail}
+        onOpenContact={() => setContactOpen(true)}
       />
+      <ContactDrawer open={contactOpen} onClose={() => setContactOpen(false)} />
     </div>
   );
 }

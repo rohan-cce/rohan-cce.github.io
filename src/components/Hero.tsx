@@ -1,11 +1,12 @@
 import { useState } from 'react';
-import { Check, Command, Copy, Download, ExternalLink, Sparkles, Terminal } from 'lucide-react';
+import { Check, Command, Copy, Download, ExternalLink, Mail, Sparkles, Terminal } from 'lucide-react';
 import { METRICS, PROFILE } from '../data/portfolio';
 
 interface HeroProps {
   copied: boolean;
   onCopyEmail: () => void;
   onOpenCommandPalette: () => void;
+  onOpenContact: () => void;
   streakText: string;
   streakLive: boolean;
 }
@@ -35,7 +36,7 @@ const ROLE_LENSES: Record<RoleLens, { label: string; highlight: string; focusLin
   },
 };
 
-export function Hero({ copied, onCopyEmail, onOpenCommandPalette, streakText, streakLive }: HeroProps) {
+export function Hero({ copied, onCopyEmail, onOpenCommandPalette, onOpenContact, streakText, streakLive }: HeroProps) {
   const [lens, setLens] = useState<RoleLens>('all');
   const activeLens = ROLE_LENSES[lens];
 
@@ -129,6 +130,15 @@ export function Hero({ copied, onCopyEmail, onOpenCommandPalette, streakText, st
                 <span>GitHub</span>
                 <ExternalLink className="h-3.5 w-3.5" />
               </a>
+
+              <button
+                type="button"
+                onClick={onOpenContact}
+                className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-4 py-2.5 text-sm font-semibold text-emerald-700 transition hover:-translate-y-0.5 hover:border-emerald-400 dark:text-emerald-300"
+              >
+                <Mail className="h-4 w-4" />
+                <span>Hire / Contact</span>
+              </button>
 
               <button
                 type="button"

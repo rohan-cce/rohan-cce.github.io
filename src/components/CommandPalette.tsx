@@ -7,6 +7,7 @@ interface CommandPaletteProps {
   onClose: () => void;
   onToggleTheme: () => void;
   onCopyEmail: () => void;
+  onOpenContact: () => void;
 }
 
 interface CommandItem {
@@ -16,7 +17,7 @@ interface CommandItem {
   action: () => void;
 }
 
-export function CommandPalette({ open, onClose, onToggleTheme, onCopyEmail }: CommandPaletteProps) {
+export function CommandPalette({ open, onClose, onToggleTheme, onCopyEmail, onOpenContact }: CommandPaletteProps) {
   const [query, setQuery] = useState('');
 
   useEffect(() => {
@@ -45,9 +46,19 @@ export function CommandPalette({ open, onClose, onToggleTheme, onCopyEmail }: Co
     { id: 'experience', label: 'Jump to Experience (3.5+ yrs + 1 yr)', group: 'Navigate', action: () => navigateTo('#experience') },
     { id: 'skills', label: 'Jump to Skills Matrix', group: 'Navigate', action: () => navigateTo('#skills') },
     { id: 'projects', label: 'Jump to Projects & Hackathons', group: 'Navigate', action: () => navigateTo('#projects') },
+    { id: 'github-feed', label: 'Jump to Recent GitHub Repos', group: 'Navigate', action: () => navigateTo('#github-feed') },
     { id: 'credentials', label: 'Jump to Education, Lectures & Sessions', group: 'Navigate', action: () => navigateTo('#credentials') },
     { id: 'linkedin-posts', label: 'Jump to Featured LinkedIn Posts', group: 'Navigate', action: () => navigateTo('#linkedin-posts') },
     { id: 'archive', label: 'Jump to 2020 Archive', group: 'Navigate', action: () => navigateTo('#archive') },
+    {
+      id: 'contact',
+      label: 'Open Recruiter / Hackathon Contact Drawer',
+      group: 'Actions',
+      action: () => {
+        onClose();
+        onOpenContact();
+      },
+    },
     {
       id: 'resume',
       label: 'Download Resume (Rohan_Jagadeeswaran.pdf)',
